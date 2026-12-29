@@ -2,7 +2,6 @@ import java.util.*;
 
 class NumberConsole{
 		public static int[][] numbers = new int[0][];
-		public static int[] digits = new int[0];
 		public static int number;
 		
 		public int digitCount(int number){
@@ -14,14 +13,6 @@ class NumberConsole{
 			return count;
 		}
 		
-		//digit extend
-		public static int[] extendDigitArray(int[] digits){
-			int[] temp = new int[digits.length + 1];
-			for(int i = 0;i<digits.length;i++){
-					temp[i] = digits[i];
-			}
-			return temp;
-		}
 		
 		//searching number
 		public static boolean searchNumber(int[][] numbers,int number){
@@ -44,25 +35,6 @@ class NumberConsole{
 			}
 			return tempNumbersArray;
 		}
-		
-		public void removeDuplicate(){
-			int[][] reDupAr = new int[0][];
-			for(int i = 0; i<numbers.length; i++){
-				for(int j = 0; j<numbers[i].length; j++){
-						if(searchNumber(reDupAr, numbers[i][j])){
-								continue;
-						}
-						reDupAr = extendNumbersArray(reDupAr);
-						reDupAr[reDupAr.length - 1] = new int[]{numbers[i][j]};
-				}
-					
-			}
-				numbers = reDupAr;
-		}
-		
-		
-		
-		
 
 	public static void main(String args[]){
 		Scanner input = new Scanner(System.in);
@@ -86,8 +58,15 @@ class NumberConsole{
 			
 		}
 		
-	
-
+		//print
+			for(int i = 0;i<numbers.length;i++){
+					for(int j = 0; j<numbers[i].length;j++ ){
+					System.out.print(numbers[i][j] + ", ");	
+					}
+			}
+				
+			
+		
 	}
 }
 
