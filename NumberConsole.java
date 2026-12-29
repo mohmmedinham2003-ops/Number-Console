@@ -59,6 +59,10 @@ class NumberConsole{
 			}
 				numbers = reDupAr;
 		}
+		
+		
+		
+		
 
 	public static void main(String args[]){
 		Scanner input = new Scanner(System.in);
@@ -76,7 +80,8 @@ class NumberConsole{
 			}else if(searchNumber(numbers, number)){
 					System.out.println( number+" is duplicate, try again...");
 			}else{
-				numbers[numbers.length - 1] = number;
+				numbers = extendNumbersArray(numbers);
+				numbers[numbers.length - 1] = new int[]{number};
 			}
 			
 		}
