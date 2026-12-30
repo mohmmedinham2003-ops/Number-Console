@@ -2,6 +2,7 @@ import java.util.*;
 
 class NumberConsole{
 		public static int[][] numbers = new int[0][];
+		public static int[] digitCount = new int[0];
 		public static int number;
 		
 		public int digitCount(int number){
@@ -11,6 +12,16 @@ class NumberConsole{
 					count++;
 			}
 			return count;
+		}
+		
+		public static int[] digitCount(int[] digitCount){
+				int[] tempDigit = new int[digitCount.length + 1];
+				
+				for(int i = 0;i<digitCount.length;i++){
+				tempDigit[i] = digitCount[i];	
+				}
+				digitCount = tempDigit;
+				return digitCount;
 		}
 		
 		
