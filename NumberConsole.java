@@ -5,25 +5,6 @@ class NumberConsole{
 		public static int[] digitCount = new int[0];
 		public static int number;
 		
-		public int digitCount(int number){
-			int count = 0;
-			while(number > 0){
-					number = number / 10;
-					count++;
-			}
-			return count;
-		}
-		
-		public static int[] digitCount(int[] digitCount){
-				int[] tempDigit = new int[digitCount.length + 1];
-				
-				for(int i = 0;i<digitCount.length;i++){
-				tempDigit[i] = digitCount[i];	
-				}
-				digitCount = tempDigit;
-				return digitCount;
-		}
-		
 		
 		//searching number
 		public static boolean searchNumber(int[][] numbers,int number){
@@ -46,6 +27,58 @@ class NumberConsole{
 			}
 			return tempNumbersArray;
 		}
+		
+		public static int noOfDigits(int number){
+			int count = 0;
+			while(number > 0){
+					number = number / 10;
+					count++;
+			}
+			return count;
+		}
+		
+		public static int[] extendDigitCount(int[] digitCount){
+				int[] tempDigit = new int[digitCount.length + 1];
+				
+				for(int i = 0;i<digitCount.length;i++){
+				tempDigit[i] = digitCount[i];	
+				}
+				digitCount = tempDigit;
+				return digitCount;
+		}
+		
+		public static int[] addRow(int[] row){
+			int[] tempRow  = new int[row.length + 1];
+			 for(int i = 0;i<row.length;i++){
+				 tempRow[i] = row[i]; 
+			}
+			return tempRow;
+		}
+		
+		public static void addNumber(int number){
+				int count = noOfDigits(number);
+				
+				int row = -1;
+				
+				for(int i = 0;i<digitCount.length;i++){
+					if(digitCount[i] == count){
+						row = i;
+					}
+				}
+				
+			if(row == -1){
+			digitCount = extendDigitCount(digitCount);
+			digitCount[digitCount.length - 1] = count;
+			
+			numbers = extendNumbersArray(numbers);
+			numbers[numbers.length -1] = new int[]{number};
+			
+			}else{
+				numbers[row] = addRow(numbers[row]);
+				
+				numbers[row][numbers[row].length -1] = number;	
+			}
+		}
 
 	public static void main(String args[]){
 		Scanner input = new Scanner(System.in);
@@ -63,17 +96,25 @@ class NumberConsole{
 			}else if(searchNumber(numbers, number)){
 					System.out.println( number+" is duplicate, try again...");
 			}else{
-				numbers = extendNumbersArray(numbers);
-				numbers[numbers.length - 1] = new int[]{number};
+				addNumber(number);
 			}
 			
 		}
 		
 		//print
+		System.out.println("===============================");
+		
+		System.out.println("Print Results (Insertion Order)");
+
+		System.out.println("===============================");
+		
 			for(int i = 0;i<numbers.length;i++){
+				System.out.print(digitCount[i] +" Digit: ");
 					for(int j = 0; j<numbers[i].length;j++ ){
-					System.out.print(numbers[i][j] + ", ");	
+					System.out.print(numbers[i][j] + " ");	
 					}
+				System.out.println();
+	
 			}
 				
 			
