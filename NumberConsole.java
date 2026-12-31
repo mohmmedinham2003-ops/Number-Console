@@ -5,7 +5,6 @@ class NumberConsole{
 		public static int[] digitCount = new int[0];
 		public static int number;
 		
-		
 		//searching number
 		public static boolean searchNumber(int[][] numbers,int number){
 				for(int i = 0;i<numbers.length;i++){
@@ -47,6 +46,7 @@ class NumberConsole{
 				return digitCount;
 		}
 		
+		//add a element
 		public static int[] addRow(int[] row){
 			int[] tempRow  = new int[row.length + 1];
 			 for(int i = 0;i<row.length;i++){
@@ -80,6 +80,22 @@ class NumberConsole{
 			}
 		}
 
+		public static void sortNumbersArray(){
+			for(int i = numbers.length -1;i>=0;i--){
+					for(int j= 0; j < i; j++){
+						if(digitCount[j] > digitCount[j+1]){
+								int[] tempNum = numbers[j];
+								numbers[j] = numbers[j+1];
+								numbers[j+1] = tempNum; 
+								
+								int tempDigit = digitCount[j];
+								digitCount[j] = digitCount[j+1];
+								digitCount[j+1] = tempDigit;
+						}
+					}
+			}
+			
+		}
 	public static void main(String args[]){
 		Scanner input = new Scanner(System.in);
 		System.out.println("====================");
@@ -103,12 +119,25 @@ class NumberConsole{
 		
 		//print
 		System.out.println("===============================");
-		
 		System.out.println("Print Results (Insertion Order)");
-
 		System.out.println("===============================");
 		
 			for(int i = 0;i<numbers.length;i++){
+				System.out.print(digitCount[i] +" Digit: ");
+					for(int j = 0; j<numbers[i].length;j++ ){
+					System.out.print(numbers[i][j] + " ");	
+					}
+				System.out.println();
+	
+			}
+			
+		sortNumbersArray();
+			
+		System.out.println("===============================");
+		System.out.println("Print Results After sorting");
+		System.out.println("===============================");
+		
+		for(int i = 0;i<numbers.length;i++){
 				System.out.print(digitCount[i] +" Digit: ");
 					for(int j = 0; j<numbers[i].length;j++ ){
 					System.out.print(numbers[i][j] + " ");	
